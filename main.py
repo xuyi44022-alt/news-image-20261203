@@ -15,10 +15,14 @@ import sys
 def main() -> int:
     here = os.path.dirname(os.path.abspath(__file__))
     src = os.path.join(here, "entry.png")
+    if not os.path.isfile(src):
+        print(f"error: source image not found: {src}", file=sys.stderr)
+        return 1
     out_dir = "/output"
     dst = os.path.join(out_dir, "entry.png")
     os.makedirs(out_dir, exist_ok=True)
     shutil.copyfile(src, dst)
+    os.chmod(dst, 0o644)
     return 0
 
 
